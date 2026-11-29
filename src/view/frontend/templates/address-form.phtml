@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\CustomerAddressCountries\ViewModel\AddressForm;
+use Magento\Framework\View\Element\Template;
+
+/**
+ * Initializes the script of the address form of the customer account, which only allows an address as default
+ * shipping or billing address if its country is allowed for the type of address.
+ *
+ * @var Template $block
+ */
+
+$viewModel = $block->getData('view_model');
+
+if (! $viewModel instanceof AddressForm || ! $viewModel->isEnabled()) {
+    return;
+}
+?>
+<script type="text/x-magento-init">
+    {
+        "#country": {
+            "Infrangible_CustomerAddressCountries/js/address-form":
+                <?= /* @noEscape */ $viewModel->getConfigJson() ?>
+        }
+    }
+</script>

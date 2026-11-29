@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Customer\Model\Address\Validator\Country">
+        <arguments>
+            <argument name="allowedCountriesReader" xsi:type="object">Infrangible\CustomerAddressCountries\Model\Directory\AllowedAddressCountries</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Customer\Api\AddressRepositoryInterface">
+        <plugin name="infrangible_customeraddresscountries" type="Infrangible\CustomerAddressCountries\Plugin\Customer\Api\AddressRepository"/>
+    </type>
+    <type name="Magento\Checkout\Api\ShippingInformationManagementInterface">
+        <plugin name="infrangible_customeraddresscountries" type="Infrangible\CustomerAddressCountries\Plugin\Checkout\Api\ShippingInformationManagement"/>
+    </type>
+    <type name="Magento\Quote\Api\ShippingMethodManagementInterface">
+        <plugin name="infrangible_customeraddresscountries" type="Infrangible\CustomerAddressCountries\Plugin\Quote\Api\ShippingMethodManagement"/>
+    </type>
+    <type name="Magento\Quote\Model\ValidationRules\QuoteValidationComposite">
+        <arguments>
+            <argument name="validationRules" xsi:type="array">
+                <item name="infrangible_customeraddresscountries" xsi:type="object">Infrangible\CustomerAddressCountries\Model\Quote\ValidationRules\AddressCountryValidationRule</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

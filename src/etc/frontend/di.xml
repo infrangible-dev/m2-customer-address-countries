@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Block\Onepage">
+        <arguments>
+            <argument name="layoutProcessors" xsi:type="array">
+                <item name="infrangible_customeraddresscountries" xsi:type="object">Infrangible\CustomerAddressCountries\Block\Checkout\LayoutProcessor</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Checkout\Model\CompositeConfigProvider">
+        <arguments>
+            <argument name="configProviders" xsi:type="array">
+                <item name="infrangible_customeraddresscountries" xsi:type="object">Infrangible\CustomerAddressCountries\Model\CheckoutConfigProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Checkout\CustomerData\DirectoryData">
+        <plugin name="infrangible_customeraddresscountries" type="Infrangible\CustomerAddressCountries\Plugin\Checkout\CustomerData\DirectoryData"/>
+    </type>
+    <type name="Magento\Customer\Block\Address\Edit">
+        <plugin name="infrangible_customeraddresscountries" type="Infrangible\CustomerAddressCountries\Plugin\Customer\Block\Address\Edit"/>
+    </type>
+    <type name="Magento\Customer\ViewModel\Address\RegionProvider">
+        <plugin name="infrangible_customeraddresscountries" type="Infrangible\CustomerAddressCountries\Plugin\Customer\ViewModel\Address\RegionProvider"/>
+    </type>
+</config>

@@ -29,6 +29,11 @@ define([
      * @return {Function} the observable array of the addresses
      */
     return function (countryIdsKey) {
+        // Magento's template of the checkout writes the configuration of all config providers into
+        // window.checkoutConfig, and no model of Magento returns the keys of other modules; the configuration of the
+        // components (jsLayout) is too late, as the shipping step resolves its address during its initialization.
+        // noinspection JSUnresolvedReference
+        // eslint-disable-next-line infrangible/known-window-properties -- written by the template of the checkout
         const config = (window.checkoutConfig || {}).infrangibleCustomerAddressCountries,
             countryIds = config ? config[countryIdsKey] : null;
 

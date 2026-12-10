@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1
+
+### Changed
+
+- The script of the address lists of the checkout explains why it reads the countries from `window.checkoutConfig` and
+  suppresses the finding of PhpStorm and of the ESLint check for it: no model of Magento returns the configuration
+  of other modules, and the configuration of the components comes too late for the shipping step.
+
 ## 2.0.0
 
 ### Breaking changes

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+
+### Added
+
+- The address form of Hyvä themes only allows an address as default address if its country is allowed for it.
+
 ## 2.0.1
 
 ### Changed

@@ -55,6 +55,11 @@ The countries come from General > General > Country Options:
   resolves the shipping address from the filtered list. Checkouts that replace these components can use the same
   lists.
 
+## Hyvä
+
+The address form of the customer account is supported in Hyvä themes without another module. The checkout is supported if
+the shop uses the checkout of Magento, but not with Hyvä Checkout.
+
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
